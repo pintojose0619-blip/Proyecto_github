@@ -24,5 +24,20 @@ def pedir_valor():
             print("El valor debe ser mayor que cero.")
         else:
             return int(entrada)
-# se realiza la validacion de que el numero ingresado sea entero
-# queda pendiente hacer lista de gastos registrados
+        
+
+def formatear(valor):
+    """Muestra el valor con puntos de miles: 15000 -> $15.000"""
+    return "$" + f"{valor:,}".replace(",", ".")
+
+
+def listar_gastos():
+    print("\n--- Lista de gastos ---")
+    if not gastos:
+        print("Aún no hay gastos registrados.")
+        return
+    for numero, gasto in enumerate(gastos, start=1):
+        print(f"{numero}. {gasto[0]} | {gasto[1]} | {formatear(gasto[2])}")
+
+# se realiza el listado de gastos registrados
+# falta realizar el calculo del total gastado
