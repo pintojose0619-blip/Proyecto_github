@@ -1,5 +1,5 @@
 ARCHIVO = "gastos.txt"
-gastos = []  #cada gasto se realizara con lista por ej:descripcion una categoria y un valor 
+gastos = []   
 
 
 def pedir_texto(mensaje):
@@ -11,5 +11,18 @@ def pedir_texto(mensaje):
         print("Este campo no puede estar vacío.")
 
 
-# falta guardar hacer validacion etc 
-# solo se hizo estructura base e inicial
+
+def pedir_valor():
+    """Pide un valor entero mayor que cero (en pesos)."""
+    while True:
+        entrada = input("Valor (en pesos): ").strip()
+        if entrada.startswith("-") and entrada[1:].isdigit():
+            print("No se permiten valores negativos.")
+        elif not (entrada.isascii() and entrada.isdigit()):
+            print("Valor no válido. Escribe solo números enteros, sin puntos, comas ni letras.")
+        elif int(entrada) == 0:
+            print("El valor debe ser mayor que cero.")
+        else:
+            return int(entrada)
+# se realiza la validacion de que el numero ingresado sea entero
+# queda pendiente hacer lista de gastos registrados
